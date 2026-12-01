@@ -246,7 +246,7 @@ export function AddMenfessModal({ isOpen, onClose, onAddMenfess }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-lg rounded-2xl bg-[#0d110e] p-6 shadow-xl border border-[#1f2a22] animate-fadeIn">
+      <div className="w-full max-w-2xl rounded-2xl bg-[#0d110e] p-6 shadow-xl border border-[#1f2a22] animate-fadeIn">
         
         {/* Header Modal */}
         <div className="flex items-center justify-between pb-3 border-[#1f2a22]">
@@ -269,8 +269,8 @@ export function AddMenfessModal({ isOpen, onClose, onAddMenfess }) {
           {/* Kolom Teks Menfess */}
           <div>
             <textarea
-              rows="4"
-              maxLength={280}
+              rows={6}
+              maxLength={750}
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Tulis pesan rahasiamu di sini... (Identitasmu 100% anonim)"
@@ -279,7 +279,7 @@ export function AddMenfessModal({ isOpen, onClose, onAddMenfess }) {
             />
             <div className="mt-1 flex justify-between text-xs text-gray-400">
               <span>Tetap sopan dan patuhi aturan komunitas.</span>
-              <span>{content.length}/280</span>
+              <span>{content.length} / 750</span>
             </div>
           </div>
 

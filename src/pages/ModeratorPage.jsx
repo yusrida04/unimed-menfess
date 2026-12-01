@@ -209,12 +209,15 @@ export function ModeratorPage() {
                     <div>
                       <label className="mb-1 block text-xs text-[#8E8E8E]">Edit Isi Menfess</label>
                       <textarea
-                        rows={3}
-                        maxLength={280}
+                        rows={6}
+                        maxLength={750}
                         value={editContent}
                         onChange={(e) => setEditContent(e.target.value)}
                         className="w-full rounded-lg border border-[#1f2a22] bg-[#0d110e] p-2.5 text-sm text-[#FCFCFC] focus:border-[#22e07a] focus:outline-none"
                       />
+                      <div className="mt-1 flex justify-end text-xs text-[#8E8E8E]">
+                        <span>{editContent.length} / 750</span>
+                      </div>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-end gap-2">

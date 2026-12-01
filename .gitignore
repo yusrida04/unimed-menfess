@@ -15,18 +15,18 @@ dist-ssr/
 
 # Python & Virtual Environment
 venv/
+backend/venv/
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.exe
+*.dll
 .env
 
-# File Model AI & Dataset Besar
-*.pkl
-*.joblib
-*.h5
-*.pt
-*.safetensors
-*.bin
+# Dataset Mentah (Model AI .safetensors & .joblib DIJAGA tetap ikut via Git LFS)
 *.csv
 
 # Editor & OS

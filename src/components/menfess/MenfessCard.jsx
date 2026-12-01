@@ -15,6 +15,15 @@ const TEXT_OUTLINE_STYLE = {
     "-1.5px -1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px 1.5px 0 #000, 0 3px 10px rgba(0,0,0,0.85)",
 };
 
+function getDynamicTextSize(text = "") {
+  const len = text.length;
+  if (len <= 60) return "text-2xl sm:text-[28px] leading-snug text-center";
+  if (len <= 140) return "text-lg sm:text-[22px] leading-snug text-center";
+  if (len <= 280) return "text-base sm:text-[17px] leading-snug text-center";
+  if (len <= 480) return "text-[13.5px] sm:text-[14.5px] leading-snug text-center";
+  return "text-[12px] sm:text-[13px] leading-[1.45] text-left";
+}
+
 function FloatingMusicPill({ music }) {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -150,13 +159,21 @@ export function MenfessCard({ menfess, isDetail = false, onVote, onVoteSuccess }
         </div>
 
         {/* Overlay Tengah: Teks Menfess Putih dengan Pinggiran Hitam */}
-        <div className="absolute inset-0 z-10 flex items-center justify-center px-6 py-14 text-center">
-          <p
-            style={TEXT_OUTLINE_STYLE}
-            className="break-words whitespace-pre-line text-2xl sm:text-[30px] font-bold leading-snug text-white"
-          >
-            {menfess.content}
-          </p>
+        <div
+          className={`absolute inset-0 z-10 flex items-center justify-center px-5 pt-14 ${
+            menfess.music_data ? "pb-20" : "pb-14"
+          }`}
+        >
+          <div className="max-h-full w-full overflow-y-auto">
+            <p
+              style={TEXT_OUTLINE_STYLE}
+              className={`break-words whitespace-pre-line font-bold text-white ${getDynamicTextSize(
+                menfess.content
+              )}`}
+            >
+              {menfess.content}
+            </p>
+          </div>
         </div>
 
         {/* Overlay Bawah Kiri: Kapsul Musik Mengambang */}
