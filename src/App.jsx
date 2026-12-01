@@ -122,7 +122,7 @@ export function App() {
           />
           <Route path="/tentang" element={<AboutPage />} />
           <Route path="/admin" element={<AdminPage />} />
-          <Route path="/moderator" element={<ModeratorPage />} />
+          <Route path="/moderator" element={<AdminPage />} />
         </Routes>
       </main>
 
