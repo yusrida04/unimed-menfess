@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:8000";
+const API_BASE_URL = "https://yusrida04-unimed-menfess-api.hf.space";
 
 export function anonToken() {
   let t = localStorage.getItem("anon_token");
