@@ -1,11 +1,19 @@
+import spaces
 import gradio as gr
 import uvicorn
-from main import app  # mengimpor aplikasi FastAPI kamu
+from main import app
+
+@spaces.GPU
+def gpu_warmup(text: str):
+    return f"GPU aktif untuk: {text}"
 
 with gr.Blocks(title="UNIMED Menfess API") as demo:
     gr.Markdown("# UNIMED Menfess FastAPI Backend\nAPI aktif! Buka `/docs` untuk melihat endpoint.")
+    inp = gr.Textbox(visible=False)
+    out = gr.Textbox(visible=False)
+    btn = gr.Button(visible=False)
+    btn.click(fn=gpu_warmup, inputs=inp, outputs=out)
 
-# Gabungkan Gradio ke FastAPI agar semua route (/menfess, /docs) tetap berada di root URL
 app = gr.mount_gradio_app(app, demo, path="/ui")
 
 if __name__ == "__main__":
