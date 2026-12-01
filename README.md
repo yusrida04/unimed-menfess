@@ -1,3 +1,17 @@
+---
+title: Unimed Menfess Api
+emoji: 🚀
+colorFrom: green
+colorTo: blue
+sdk: gradio
+sdk_version: "5.23.0"
+app_file: app.py
+pinned: false
+---
+
+# UNIMED Menfess API
+Backend FastAPI + IndoBERT untuk klasifikasi topik dan moderasi menfess kampus.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
